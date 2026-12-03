@@ -111,3 +111,8 @@ export function demographicsUpdateAllowed(record: PatientRecordSummarySchema) {
   }
   return false;
 }
+
+export function canFilterMessagesByFeed(record: PatientRecordSummarySchema): boolean {
+  // Records whose sending extract can appear as a message source
+  return isData(record) || isRADAR(record) || isUKRR(record);
+}
