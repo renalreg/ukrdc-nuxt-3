@@ -29,7 +29,14 @@
       Older files may not be linked to a feed. Select "All files" to see every file at this unit.
     </p>
 
-    <UCard :ui="{ body: { padding: '' } }">
+    <UCard class="relative" :ui="{ body: { padding: '' } }">
+      <UProgress
+        v-if="fetchInProgress"
+        size="xs"
+        class="absolute inset-x-0 top-0"
+        :ui="{ base: 'bg-transparent' }"
+        aria-label="Loading data files"
+      />
       <!-- Skeleton results -->
       <ul v-if="!messages" class="divide-y divide-gray-300">
         <BaseSkeleListItem v-for="n in 10" :key="n" />
@@ -63,8 +70,8 @@ import BaseSkeleListItem from "~/components/base/BaseSkeleListItem.vue";
 import MessagesListItem from "~/components/messages/MessagesListItem.vue";
 import useDateRange from "~/composables/query/useDateRange";
 import usePagination from "~/composables/query/usePagination";
-import useSortBy from "~/composables/query/useSortBy";
 import useQuery from "~/composables/query/useQuery";
+import useSortBy from "~/composables/query/useSortBy";
 import useApi from "~/composables/useApi";
 import { nowString } from "~/helpers/dateUtils";
 import { canFilterMessagesByFeed } from "~/helpers/recordUtils";
@@ -94,6 +101,7 @@ export default defineComponent({
 
     // Data refs
     const messages = ref<MessageSchema[]>();
+    const fetchInProgress = ref(false);
 
     // Feed filtering
     const showFeedFilter = computed(() => canFilterMessagesByFeed(props.record));
@@ -109,6 +117,7 @@ export default defineComponent({
     // Data fetching
 
     function fetchMessages() {
+      fetchInProgress.value = true;
       patientRecordsApi
         .getPatientMessages({
           pid: props.record.pid,
@@ -128,6 +137,9 @@ export default defineComponent({
         .catch(() => {
           // Error handling is centralized in the Axios interceptor
           // Handle UI state reset or fallback values here if needed
+        })
+        .finally(() => {
+          fetchInProgress.value = false;
         });
     }
 
@@ -152,6 +164,7 @@ export default defineComponent({
       feedView,
       feedViewOptions,
       feedOnly,
+      fetchInProgress,
     };
   },
 });
