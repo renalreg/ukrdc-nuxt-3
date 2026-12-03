@@ -22,7 +22,7 @@
 
     <p
       v-if="showFeedFilter"
-      class="-mt-2 mb-2 flex items-center gap-1 text-sm text-muted"
+      class="text-muted -mt-2 mb-2 flex items-center gap-1 text-sm"
       :class="{ invisible: !feedOnly }"
     >
       <UIcon name="i-heroicons-information-circle" class="size-4 shrink-0" />
@@ -42,9 +42,7 @@
         <BaseSkeleListItem v-for="n in 10" :key="n" />
       </ul>
       <!-- No results -->
-      <p v-else-if="messages.length === 0" class="p-8 text-center">
-        No files match the selected filters.
-      </p>
+      <p v-else-if="messages.length === 0" class="p-8 text-center">No files match the selected filters.</p>
       <!-- Real results -->
       <ul v-else class="divide-y divide-gray-300">
         <li v-for="item in messages" :key="item.id" :item="item" class="hover:bg-gray-50">
