@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.8.0](https://github.com/renalreg/ukrdc-nuxt-3/compare/v7.7.0...v7.8.0) (2026-12-09)
+
+
+### Features
+
+* **UK-395:** filter patient record messages by feed ([#652](https://github.com/renalreg/ukrdc-nuxt-3/issues/652)) ([efa856c](https://github.com/renalreg/ukrdc-nuxt-3/commit/efa856cd02355ca5eed77c2ab18cd268771689ad))
+
 ## [7.7.0](https://github.com/renalreg/ukrdc-nuxt-3/compare/v7.6.0...v7.7.0) (2026-11-24)
 
 
