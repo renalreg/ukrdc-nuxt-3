@@ -47,6 +47,7 @@
           <UButton @click="signOutAuto()"> Sign out </UButton>
         </div>
       </div>
+      <CurrentRole class="mb-8" />
       <div class="mb-4">
         <h2 class="mb-4">Permissions</h2>
         <div v-for="group in perms" :key="group" class="inline">
@@ -63,10 +64,14 @@
 </template>
 
 <script lang="ts">
+import CurrentRole from "~/components/CurrentRole.vue";
 import useAuth from "~/composables/useAuth";
 import usePermissions from "~/composables/usePermissions";
 
 export default defineComponent({
+  components: {
+    CurrentRole,
+  },
   setup() {
     const runtimeConfig = useRuntimeConfig();
 

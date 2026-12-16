@@ -47,6 +47,7 @@
 <script lang="ts">
 import ProfileBadge from "~/components/ProfileBadge.vue";
 import Sidebar from "~/components/Sidebar.vue";
+import useRoles from "~/composables/useRoles";
 import useSensitive from "~/composables/useSensitive";
 
 useHead({
@@ -60,6 +61,9 @@ export default defineComponent({
   },
   setup() {
     const { sensitiveCssFilter } = useSensitive();
+
+    // Save and check the role cookie on every page, not just the profile page
+    useRoles();
 
     const sbOpen = ref(false);
 
