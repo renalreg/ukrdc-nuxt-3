@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.9.0](https://github.com/renalreg/ukrdc-nuxt-3/compare/v7.8.0...v7.9.0) (2026-12-17)
+
+
+### Features
+
+* **UK-463:** UKRDC UI - Add "Roles" ([#675](https://github.com/renalreg/ukrdc-nuxt-3/issues/675)) ([3a73ecb](https://github.com/renalreg/ukrdc-nuxt-3/commit/3a73ecb539bf7864edd345d7195923d95abe7118))
+
 ## [7.8.0](https://github.com/renalreg/ukrdc-nuxt-3/compare/v7.7.0...v7.8.0) (2026-12-09)
 
 
