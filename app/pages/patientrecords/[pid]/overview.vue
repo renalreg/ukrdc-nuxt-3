@@ -60,10 +60,19 @@
         <div class="mb-4">
           <PatientRecordSummaryHistory :record="record" />
         </div>
-        <!-- Record numbers -->
-        <div class="mb-4">
+        <!-- Record numbers (external numbers only; UKRDC ID and PID are shown in context below) -->
+        <div v-if="record.patient?.numbers?.length" class="mb-4">
           <h4 class="mb-3">Patient Numbers</h4>
-          <PatientRecordSummaryNumbers class="patient-infocard-ul-pid-overview" :record="record" />
+          <PatientRecordSummaryNumbers
+            class="patient-infocard-ul-pid-overview"
+            :record="record"
+            :show-internal="false"
+          />
+        </div>
+        <!-- This record (identifiers for this specific record) -->
+        <div class="mb-4">
+          <h4 class="mb-3">This Record</h4>
+          <PatientRecordSummaryThisRecord :record="record" />
         </div>
         <!-- PV Data -->
         <div v-if="record.pvdata" class="col-span-3 mb-4 sm:col-span-2">
@@ -89,8 +98,15 @@
       <!-- Related records -->
       <UCard :ui="{ body: 'p-0' }" class="col-span-3 h-fit !overflow-visible md:col-span-2">
         <template #header>
-          <h2>Related Records</h2>
-          <p class="label">All records, including data feeds and memberships, for this patient</p>
+          <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+            <div class="min-w-0 flex-1 basis-64">
+              <h2>Related Records</h2>
+              <p class="label">
+                All records linked by this patient's UKRDC ID, including data feeds and memberships
+              </p>
+            </div>
+            <PatientRecordInternalIdChip label="UKRDC ID" :value="record.ukrdcid" />
+          </div>
         </template>
         <PatientRecordsGroupedList v-if="related" :records="related" @refresh="refreshRecords" />
         <ul v-else class="divide-y divide-gray-300">
@@ -108,6 +124,7 @@ import BaseDescriptionListGrid from "~/components/base/BaseDescriptionListGrid.v
 import BaseDescriptionListGridItem from "~/components/base/BaseDescriptionListGridItem.vue";
 import BaseSkeleListItem from "~/components/base/BaseSkeleListItem.vue";
 import LatestMessageAlert from "~/components/messages/AlertFileLatest.vue";
+import PatientRecordInternalIdChip from "~/components/patientrecord/PatientRecordInternalIdChip.vue";
 import PatientRecordMatchBadge from "~/components/patientrecord/PatientRecordMatchBadge.vue";
 import PatientRecordsGroupedList from "~/components/patientrecord/PatientRecordsGroupedList.vue";
 import PatientRecordSummaryAddresses from "~/components/patientrecord/summary/PatientRecordSummaryAddresses.vue";
@@ -116,6 +133,7 @@ import PatientRecordSummaryHistory from "~/components/patientrecord/summary/Pati
 import PatientRecordSummaryMemberships from "~/components/patientrecord/summary/PatientRecordSummaryMemberships.vue";
 import PatientRecordSummaryNumbers from "~/components/patientrecord/summary/PatientRecordSummaryNumbers.vue";
 import PatientRecordSummaryPVData from "~/components/patientrecord/summary/PatientRecordSummaryPVData.vue";
+import PatientRecordSummaryThisRecord from "~/components/patientrecord/summary/PatientRecordSummaryThisRecord.vue";
 import useApi from "~/composables/useApi";
 import { formatGender } from "~/helpers/codeUtils";
 import { formatDate } from "~/helpers/dateUtils";
@@ -132,6 +150,8 @@ export default defineComponent({
     PatientRecordSummaryPVData,
     PatientRecordSummaryNumbers,
     PatientRecordSummaryHistory,
+    PatientRecordSummaryThisRecord,
+    PatientRecordInternalIdChip,
     BaseSkeleListItem,
     PatientRecordsGroupedList,
     LatestMessageAlert,

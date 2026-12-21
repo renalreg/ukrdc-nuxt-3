@@ -12,13 +12,6 @@
         :organization="item.organization"
       />
     </li>
-    <!-- Internal patient numbers -->
-    <li class="col-span-1 min-w-0">
-      <PatientRecordNumberCard class="w-full" :number="record.ukrdcid" numbertype="UKRDC" organization="UKKA" />
-    </li>
-    <li class="col-span-1 min-w-0">
-      <PatientRecordNumberCard class="w-full" :number="record.pid" numbertype="PID" organization="UKKA" />
-    </li>
   </ul>
 </template>
 
