@@ -4,8 +4,16 @@ import useAuth from "./useAuth";
 const ROLES_CLAIM = "org.ukrdc.roles";
 const ROLE_PREFIX = "ukrdc:role:";
 
+// Roles that can be ticked in Okta, without the prefix. Keep in sync with the Okta profile.
+export const ROLES = {
+  SYSTEMS: "systems",
+  DATA_MANAGER: "datamanager",
+  STANDARD: "standard",
+  DEBUG: "debug",
+} as const;
+
 // Only used for people with no roles in Okta
-const DEFAULT_ROLE = "default";
+const DEFAULT_ROLE = ROLES.STANDARD;
 
 export default function () {
   const { accessToken } = useAuth();
