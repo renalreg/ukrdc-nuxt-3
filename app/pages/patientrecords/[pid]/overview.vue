@@ -101,9 +101,7 @@
           <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
             <div class="min-w-0 flex-1 basis-64">
               <h2>Related Records</h2>
-              <p class="label">
-                All records linked by this patient's UKRDC ID, including data feeds and memberships
-              </p>
+              <p class="label">All records linked by this patient's UKRDC ID, including data feeds and memberships</p>
             </div>
             <PatientRecordInternalIdChip label="UKRDC ID" :value="record.ukrdcid" />
           </div>

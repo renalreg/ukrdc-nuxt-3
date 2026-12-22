@@ -14,11 +14,7 @@
       <!-- External numbers only; PID and UKRDC ID are shown under Record Identifiers -->
       <div v-if="record.patient?.numbers?.length" class="col-span-3 mb-4">
         <h4 class="mb-3">Patient Numbers</h4>
-        <PatientRecordSummaryNumbers
-          class="patient-infocard-ul-record-peek"
-          :record="record"
-          :show-internal="false"
-        />
+        <PatientRecordSummaryNumbers class="patient-infocard-ul-record-peek" :record="record" :show-internal="false" />
       </div>
 
       <div class="col-span-3 mb-4 sm:col-span-2">
