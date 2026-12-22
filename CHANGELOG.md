@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.9.0](https://github.com/renalreg/ukrdc-nuxt-3/compare/v7.8.0...v7.9.0) (2026-12-22)
+
+
+### Features
+
+* **UK-463:** UKRDC UI - Add "Roles" ([#675](https://github.com/renalreg/ukrdc-nuxt-3/issues/675)) ([3a73ecb](https://github.com/renalreg/ukrdc-nuxt-3/commit/3a73ecb539bf7864edd345d7195923d95abe7118))
+* **UK-532:** UKRDC UI - Search record ([#683](https://github.com/renalreg/ukrdc-nuxt-3/issues/683)) ([8d4c732](https://github.com/renalreg/ukrdc-nuxt-3/commit/8d4c732970c932063bd7ee0936bf4b26aa236c38))
+* **UK-536:** Change Organization on UKRDCID / PID ([#682](https://github.com/renalreg/ukrdc-nuxt-3/issues/682)) ([c446c62](https://github.com/renalreg/ukrdc-nuxt-3/commit/c446c6204fc4844cec1bff338dcf85244d5d62d7))
+
 ## [7.8.0](https://github.com/renalreg/ukrdc-nuxt-3/compare/v7.7.0...v7.8.0) (2026-12-09)
 
 
