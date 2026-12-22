@@ -11,9 +11,15 @@
         <PatientRecordSummaryHistory :record="record" />
       </div>
 
-      <div class="col-span-3 mb-4">
+      <!-- External numbers only; PID and UKRDC ID are shown under Record Identifiers -->
+      <div v-if="record.patient?.numbers?.length" class="col-span-3 mb-4">
         <h4 class="mb-3">Patient Numbers</h4>
-        <PatientRecordSummaryNumbers class="patient-infocard-ul-record-peek" :record="record" />
+        <PatientRecordSummaryNumbers class="patient-infocard-ul-record-peek" :record="record" :show-internal="false" />
+      </div>
+
+      <div class="col-span-3 mb-4 sm:col-span-2">
+        <h4 class="mb-3">Record Identifiers</h4>
+        <PatientRecordSummaryThisRecord :record="record" show-ukrdcid />
       </div>
 
       <div v-if="record.pvdata" class="col-span-3 mb-4 sm:col-span-2">
@@ -49,6 +55,7 @@ import PatientRecordSummaryHistory from "~/components/patientrecord/summary/Pati
 import PatientRecordSummaryMemberships from "~/components/patientrecord/summary/PatientRecordSummaryMemberships.vue";
 import PatientRecordSummaryNumbers from "~/components/patientrecord/summary/PatientRecordSummaryNumbers.vue";
 import PatientRecordSummaryPVData from "~/components/patientrecord/summary/PatientRecordSummaryPVData.vue";
+import PatientRecordSummaryThisRecord from "~/components/patientrecord/summary/PatientRecordSummaryThisRecord.vue";
 import { formatGender } from "~/helpers/codeUtils";
 import { formatDate } from "~/helpers/dateUtils";
 import { isEmptyObject } from "~/helpers/objectUtils";
@@ -61,6 +68,7 @@ export default defineComponent({
     PatientRecordSummaryNumbers,
     PatientRecordSummaryHistory,
     PatientRecordSummaryDemographics,
+    PatientRecordSummaryThisRecord,
   },
   props: {
     record: {
